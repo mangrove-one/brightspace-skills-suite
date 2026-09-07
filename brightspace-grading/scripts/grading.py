@@ -25,8 +25,23 @@ import sys
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
-sys.path.insert(0, str(_here.parent.parent / "brightspace-course/scripts"))
-from bsapi import BS, LE, die  # noqa: E402
+_engine = _here.parent.parent / "brightspace-course/scripts"
+sys.path.insert(0, str(_engine))
+try:
+    from bsapi import BS, LE, die  # noqa: E402
+except ModuleNotFoundError:
+    sys.exit(
+        "ERROR: brightspace-grading requires the brightspace-course skill\n"
+        "       installed alongside it — that skill provides the shared\n"
+        "       Brightspace auth/API client (bsapi.py).\n"
+        f"\n  looked for: {_engine / 'bsapi.py'}\n"
+        f"  not found there.\n"
+        "\nFix: install both skills into the same parent directory, so the\n"
+        "layout is\n"
+        "    <skills>/brightspace-course/scripts/bsapi.py\n"
+        "    <skills>/brightspace-grading/scripts/grading.py\n"
+        "and do not rename either folder.\n"
+    )
 
 
 def get_folder(bs, ou, folder_id):

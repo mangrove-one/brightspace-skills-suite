@@ -56,7 +56,7 @@ The tenant mints a ~1h full-scope JWT to any logged-in browser session.
    (Chrome v127+ App-Bound Encryption blocks this; use another browser
    you're logged in to, or path 1/2.)
 4. **Playwright login — only for headless/scheduled runs** (no human
-   present): `approaches/playwright-skill/scripts/login.py` saves cookies
+   present): `../tools/login.py` (repo root `tools/login.py`) saves cookies
    that refresh unattended for days–weeks. Skip it entirely for
    interactive use.
 
